@@ -2,6 +2,7 @@ extends Node
 var key_gd
 var motion_gd
 var actions: Array[StringName] = []
+var ignore_built_in_actions = false
 
 func _init(main):
 	key_gd = main.key_gd
@@ -10,9 +11,10 @@ func _init(main):
 
 func reload():
 	actions.clear()
-	for a in InputMap.get_actions():
-		if !a.begins_with("ui_"): #comment it if need consider engine preset
-			actions.append(a)
+	for action_name in InputMap.get_actions():
+		if ignore_built_in_actions:
+			if action_name.begins_with("ui_"): continue
+		actions.append(action_name)
 	actions.sort()
 
 func _unhandled_input(event: InputEvent):
@@ -20,12 +22,11 @@ func _unhandled_input(event: InputEvent):
 
 #search InputMap event
 func filter_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion: 
+	if event is InputEventMouseMotion:
 		motion_gd.call_functions(event.screen_velocity)
 	else: for a in actions:
 		if event.is_action(a):
 			prepare_input(event, a)
-
 
 func prepare_input(event: InputEvent, name_in: StringName) -> void:
 	if event.is_pressed():

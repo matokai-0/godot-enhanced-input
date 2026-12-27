@@ -7,14 +7,14 @@ func _init(main):
 	test()
 
 func test():
-	main_gd.key_gd.bind_true("move_left", self.print_1)
-	main_gd.key_gd.bind_false("move_right", self.print_2)
-	main_gd.motion_gd.bind(print_Vector2)
+	main_gd.key_gd.bind_true("ui_left", self.print_some_pressed)
+	main_gd.key_gd.bind_false("ui_left", self.print_some_released)
+	main_gd.motion_gd.bind(print_vector2)
 	pass
 
-func print_1():
-	print("1")
-func print_2():
-	print("2")
-func print_Vector2(data_in: Vector2):
+func print_some_pressed():
+	print("some pressed")
+func print_some_released():
+	print("some released")
+func print_vector2(data_in: Vector2):
 	print("motion: ", data_in)

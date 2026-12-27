@@ -23,13 +23,13 @@ func place_false(i: int, name_in: StringName) -> bool:
 func call_true(name_in: String):
 	var i = names_true.bsearch(name_in)
 	if place_true(i, name_in):
-		for f in functions_true[i]: 
+		for f in functions_true[i]:
 			f.call()
 
 func call_false(name_in: String):
 	var i = names_false.bsearch(name_in)
 	if place_false(i, name_in):
-		for f in functions_false[i]: 
+		for f in functions_false[i]:
 			f.call()
 #endregion
 
@@ -49,7 +49,7 @@ func bind_false(name_in: String, function_in: Callable):
 	else: #not found
 		names_false.insert(i, name_in)
 		functions_false.insert(i, [function_in])
-	
+
 func unbind_true(name_in: String, function_in: Callable):
 	var i = names_true.bsearch(name_in)
 	assert(place_true(i, name_in), "unbind can only valid value")

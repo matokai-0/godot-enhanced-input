@@ -32,12 +32,14 @@ image::assets/icon.jpeg[icon]
     # unbind
     `main.motion.unbind("action_name", my_function)`
 
+'''
+
 === other
 * Godot 4.2+
 * If the InputMap is modified during gameplay, call `main.filter_gd.reload()`
 * Actions starting with "ui_" are ignored by default. You can change this behavior in `filter.gd` inside the `reload()` function.
 
-
+'''
 
 === how the plugin works
 
