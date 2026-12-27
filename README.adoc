@@ -1,7 +1,7 @@
 == godot enhanced input
 lets you bind functions to actions.
 
-system like enhanced input UE5.
+a system similar to unreal engine 5's enhanced input.
 Godot 4.2+
 
 image::assets/icon.jpeg[icon]
@@ -29,7 +29,7 @@ func print_some_pressed():
 
   # binding for pressed and released
   `ei.key.bind_pressed("action_name", my_function)`
-  `ei.key.bind_released("action_name", my_function)` = action released, canceled, etc.
+  `ei.key.bind_released("action_name", my_function)` = called when action is released, canceled, etc.
 
   # unbinding
   `ei.key.unbind_pressed("action_name", my_function)`
@@ -56,12 +56,12 @@ func print_some_pressed():
 
 === pipeline
 
-- simple description
+- simplified description
   1. Physical Input: `Enter`
   2. Godot InputEvent: `event.is_action("ui_accept") == true`
   3. EnhancedInput: bound `functions` called
 
-- complex  description
+- detailed description
   1. Physical Input
   2. Godot InputEvent
   3. InputMap matching
