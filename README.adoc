@@ -54,9 +54,16 @@ func print_some_pressed():
 
 '''
 
-=== how the plugin works
+=== pipeline
 
-1. You bind functions to an `InputMap Action` name.
-2. The player presses a key, mouse button, or other input.
-3. The plugin filters the input and checks for matching `Actions` from the `InputMap`.
-4. All functions bound to that `Action name` are executed.
+- simple description
+  1. Physical Input: `Enter`
+  2. Godot InputEvent: `event.is_action("ui_accept") == true`
+  3. EnhancedInput: bound `functions` called
+
+- complex  description
+  1. Physical Input
+  2. Godot InputEvent
+  3. InputMap matching
+  4. EnhancedInput
+  5. Bound Functions
