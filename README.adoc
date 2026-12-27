@@ -3,7 +3,7 @@ lets you bind functions to actions.
 
 system like enhanced input UE5.
 
-image::assets/image_1.jpeg[icon]
+image::assets/icon.jpeg[icon]
 
 '''
 
@@ -12,20 +12,25 @@ image::assets/image_1.jpeg[icon]
 1. Load `main.gd` into the scene using Globals (AutoLoad) or `add_child()`.
 
 2. Bind / unbind actions.
-   `bind_true` = action pressed
-   `bind_false` = action released, canceled, etc.
+  `bind_true` = action pressed
+  `bind_false` = action released, canceled, etc.
 
    - InputMap
 
-     `main.key.bind_true("action_name", my_function)`
+    # binding
+    `main.key.bind_true("action_name", my_function)`
+    `main.key.bind_false("action_name", my_function)`
 
-     `main.key.unbind_true("action_name", my_function)`
+    # unbinding
+    `main.key.unbind_true("action_name", my_function)`
+    `main.key.unbind_false("action_name", my_function)`
 
-   - Mouse motion, my_function(Vector2)
+    - Mouse motion,
 
-     `main.motion.bind("action_name", my_function)`
-
-     `main.motion.unbind("action_name", my_function)`
+    # bind my_function(Vector2)
+    `main.motion.bind("action_name", my_function)`
+    # unbind
+    `main.motion.unbind("action_name", my_function)`
 
 === other
 * Godot 4.2+
