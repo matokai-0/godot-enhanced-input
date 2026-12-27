@@ -11,32 +11,32 @@ image::assets/icon.jpeg[icon]
 
 1. Load `main.gd` into the scene using Globals (AutoLoad) or `add_child()`.
 
-2. Bind / unbind actions.
-  `bind_true` = action pressed
-  `bind_false` = action released, canceled, etc.
+2. bind / unbind actions.
+  `bind_pressed` = action pressed
+  `bind_released` = action released, canceled, etc.
 
    - InputMap
 
     # binding
-    `main.key.bind_true("action_name", my_function)`
-    `main.key.bind_false("action_name", my_function)`
+    `ei.key.bind_pressed("action_name", my_function)`
+    `ei.key.bind_released("action_name", my_function)`
 
     # unbinding
-    `main.key.unbind_true("action_name", my_function)`
-    `main.key.unbind_false("action_name", my_function)`
+    `ei.key.unbind_pressed("action_name", my_function)`
+    `ei.key.unbind_released("action_name", my_function)`
 
     - Mouse motion,
 
-    # bind my_function(Vector2)
-    `main.motion.bind("action_name", my_function)`
+    # bind my_function(data_in: Vector2)
+    `ei.motion.bind(my_function)`
     # unbind
-    `main.motion.unbind("action_name", my_function)`
+    `ei.motion.unbind(my_function)`
 
 '''
 
 === other
 * Godot 4.2+
-* If the InputMap is modified during gameplay, call `main.filter_gd.reload()`
+* If the InputMap is modified during gameplay, call `ei.filter.reload()`
 * Actions starting with "ui_" are ignored by default. You can change this behavior in `filter.gd` inside the `reload()` function.
 
 '''
