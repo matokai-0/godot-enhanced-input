@@ -10,7 +10,7 @@ image::assets/icon.jpeg[icon]
 
 === example
 
-[source,rust]
+[source,gdscript]
 ----
 func _ready():
 	var enhanced_input = EnhancedInput.new()
