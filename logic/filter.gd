@@ -1,7 +1,7 @@
 extends Node
 var enhanced_input: EnhancedInput
 var actions: Array[StringName] = []
-var ignore_built_in_actions = false
+var ignore_built_in_actions = true
 
 func _init(enhanced_input_in: EnhancedInput):
 	enhanced_input = enhanced_input_in
@@ -28,6 +28,6 @@ func filter_input(event: InputEvent) -> void:
 
 func prepare_input(event: InputEvent, name_in: StringName) -> void:
 	if event.is_pressed():
-		enhanced_input.key.call_true(name_in)
+		enhanced_input.key.call_pressed(name_in)
 	else:
-		enhanced_input.key.call_false(name_in)
+		enhanced_input.key.call_released(name_in)

@@ -8,7 +8,7 @@ func call_functions(data_in: Vector2):
 
 #region public
 func bind(function_in: Callable):
-	functions.insert(functions.bsearch(function_in), function_in)
+	functions.push_back(function_in)
 
 func unbind(function_in: Callable):
 	functions.erase(function_in)

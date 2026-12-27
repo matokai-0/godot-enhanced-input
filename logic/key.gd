@@ -1,59 +1,69 @@
 extends Node
 
 #region private data
-var names_true: Array[String] = []
-var names_false: Array[String] = []
-var functions_true: Array[Array] = [[]] # Callable
-var functions_false: Array[Array] = [[]] # Callable
+var actions_pressed: Array[String] = []
+var actions_released: Array[String] = []
+var functions_pressed: Array[Array] = [[]] # Callable
+var functions_released: Array[Array] = [[]] # Callable
 #endregion
 
 #region private logic
-func place_true(i: int, name_in: StringName) -> bool:
-	return !names_true.is_empty() and names_true.size() > i and names_true[i] == name_in
-func place_false(i: int, name_in: StringName) -> bool:
-	return !names_false.is_empty() and names_false.size() > i and names_false[i] == name_in
+# Returns (result, index)
+# result:
+#   0 = insert position
+#   1 = item found
+func bsearch_extended(array: Array, data_in: Variant) -> Vector2i:
+	if array.is_empty():
+		return Vector2i(0, 0)
+
+	var index: int = array.bsearch(data_in)
+	# index < array.size() проверяет возможность прочитать существующий элемент
+	var found: bool = index < array.size() and array[index] == data_in
+
+	return Vector2i(int(found), index)
 #endregion
+
 
 #region public logic
 #region call
-func call_true(name_in: String):
-	var i = names_true.bsearch(name_in)
-	if place_true(i, name_in):
-		for f in functions_true[i]:
-			f.call()
+func call_pressed(name_in: String):
+	var bsearch_result = bsearch_extended(actions_pressed, name_in)
+	if bsearch_result.x:
+		for function in functions_pressed[bsearch_result.y]:
+			function.call()
 
-func call_false(name_in: String):
-	var i = names_false.bsearch(name_in)
-	if place_false(i, name_in):
-		for f in functions_false[i]:
-			f.call()
+func call_released(name_in: String):
+	var bsearch_result = bsearch_extended(actions_released, name_in)
+	if bsearch_result.x:
+		for function in functions_released[bsearch_result.y]:
+			function.call()
 #endregion
 
 #region binding
-func bind_true(name_in: String, function_in: Callable):
-	var i = names_true.bsearch(name_in)
-	if place_true(i, name_in): #found
-		functions_true[i].append(function_in)
+func bind_pressed(name_in: String, function_in: Callable):
+	var bsearch_result = bsearch_extended(actions_pressed, name_in)
+	if bsearch_result.x:
+		functions_pressed[bsearch_result.y].append(function_in)
 	else: #not found
-		names_true.insert(i, name_in)
-		functions_true.insert(i, [function_in])
+		actions_pressed.insert(bsearch_result.y, name_in)
+		functions_pressed.insert(bsearch_result.y, [function_in])
 
-func bind_false(name_in: String, function_in: Callable):
-	var i = names_false.bsearch(name_in)
-	if place_false(i, name_in): #found
-		functions_false[i].append(function_in)
+func bind_released(name_in: String, function_in: Callable):
+	var bsearch_result = bsearch_extended(actions_released, name_in)
+	if bsearch_result.x:
+		functions_released[bsearch_result.y].append(function_in)
 	else: #not found
-		names_false.insert(i, name_in)
-		functions_false.insert(i, [function_in])
+		actions_released.insert(bsearch_result.y, name_in)
+		functions_released.insert(bsearch_result.y, [function_in])
 
-func unbind_true(name_in: String, function_in: Callable):
-	var i = names_true.bsearch(name_in)
-	assert(place_true(i, name_in), "unbind can only valid value")
-	functions_true[i].erase(function_in)
+func unbind_pressed(name_in: String, function_in: Callable):
+	var bsearch_result = bsearch_extended(actions_pressed, name_in)
+	assert(bsearch_result.x, "unbind can only valid value")
+	functions_pressed[bsearch_result.y].erase(function_in)
 
-func unbind_false(name_in: String, function_in: Callable):
-	var i = names_false.bsearch(name_in)
-	assert(place_false(i, name_in), "unbind can only valid value")
-	functions_false[i].erase(function_in)
+func unbind_released(name_in: String, function_in: Callable):
+	var bsearch_result = bsearch_extended(actions_released, name_in)
+	assert(bsearch_result.x, "unbind can only valid value")
+	functions_released[bsearch_result.y].erase(function_in)
 #endregion
 #endregion
