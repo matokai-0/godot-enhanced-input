@@ -3,15 +3,11 @@ extends Node
 #region private data
 var names_true: Array[String] = []
 var names_false: Array[String] = []
-var functions_true: Array[Array] = [[_init]] #clear when _ready
-var functions_false: Array[Array] = [[_init]] #clear when _ready
+var functions_true: Array[Array] = [[]] # Callable
+var functions_false: Array[Array] = [[]] # Callable
 #endregion
 
 #region private logic
-func _init():
-	functions_true.clear()
-	functions_false.clear()
-
 func place_true(i: int, name_in: StringName) -> bool:
 	return !names_true.is_empty() and names_true.size() > i and names_true[i] == name_in
 func place_false(i: int, name_in: StringName) -> bool:
