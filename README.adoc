@@ -2,42 +2,55 @@
 lets you bind functions to actions.
 
 system like enhanced input UE5.
+Godot 4.2+
 
 image::assets/icon.jpeg[icon]
 
 '''
 
-=== how to use
+=== example
 
-1. Load `main.gd` into the scene using Globals (AutoLoad) or `add_child()`.
+[source,rust]
+----
+func _ready():
+	var enhanced_input = EnhancedInput.new()
+	add_child(enhanced_input)
+	enhanced_input.key.bind_pressed("ui_accept", self.print_some_pressed)
 
-2. bind / unbind actions.
-  `bind_pressed` = action pressed
-  `bind_released` = action released, canceled, etc.
-
-   - InputMap
-
-    # binding
-    `ei.key.bind_pressed("action_name", my_function)`
-    `ei.key.bind_released("action_name", my_function)`
-
-    # unbinding
-    `ei.key.unbind_pressed("action_name", my_function)`
-    `ei.key.unbind_released("action_name", my_function)`
-
-    - Mouse motion,
-
-    # bind my_function(data_in: Vector2)
-    `ei.motion.bind(my_function)`
-    # unbind
-    `ei.motion.unbind(my_function)`
+func print_some_pressed():
+	print("space or enter pressed")
+----
 
 '''
 
-=== other
-* Godot 4.2+
-* If the InputMap is modified during gameplay, call `ei.filter.reload()`
-* Actions starting with "ui_" are ignored by default. You can change this behavior in `filter.gd` inside the `reload()` function.
+=== usage
+
+- InputMap
+
+  # binding for pressed and released
+  `ei.key.bind_pressed("action_name", my_function)`
+  `ei.key.bind_released("action_name", my_function)` = action released, canceled, etc.
+
+  # unbinding
+  `ei.key.unbind_pressed("action_name", my_function)`
+  `ei.key.unbind_released("action_name", my_function)`
+
+- motion
+
+  # binding `my_function(data: Vector2)`
+  `ei.motion.bind(my_function)`
+
+  # unbinding
+  `ei.motion.unbind(my_function)`
+
+- other
+
+  # call it if the InputMap is modified during gameplay
+  `ei.filter.reload()`
+
+  # true = actions starting with "ui_" can be ignored.
+  # after change - call `ei.filter.reload()`
+  `ei.filter.ignore_built_in_actions` # bool
 
 '''
 

@@ -1,13 +1,11 @@
 extends Node
 
-#region private data
+#region private
 var actions_pressed: Array[String] = []
 var actions_released: Array[String] = []
 var functions_pressed: Array[Array] = [[]] # Callable
 var functions_released: Array[Array] = [[]] # Callable
-#endregion
 
-#region private logic
 # Returns (result, index)
 # result:
 #   0 = insert position
@@ -24,8 +22,15 @@ func bsearch_extended(array: Array, data_in: Variant) -> Vector2i:
 #endregion
 
 
-#region public logic
-#region call
+#region public
+# other
+func clear():
+	actions_pressed.clear()
+	actions_released.clear()
+	functions_pressed.clear()
+	functions_released.clear()
+
+# calling
 func call_pressed(name_in: String):
 	var bsearch_result = bsearch_extended(actions_pressed, name_in)
 	if bsearch_result.x:
@@ -37,9 +42,8 @@ func call_released(name_in: String):
 	if bsearch_result.x:
 		for function in functions_released[bsearch_result.y]:
 			function.call()
-#endregion
 
-#region binding
+# binding
 func bind_pressed(name_in: String, function_in: Callable):
 	var bsearch_result = bsearch_extended(actions_pressed, name_in)
 	if bsearch_result.x:
@@ -56,6 +60,8 @@ func bind_released(name_in: String, function_in: Callable):
 		actions_released.insert(bsearch_result.y, name_in)
 		functions_released.insert(bsearch_result.y, [function_in])
 
+
+# unbinding
 func unbind_pressed(name_in: String, function_in: Callable):
 	var bsearch_result = bsearch_extended(actions_pressed, name_in)
 	assert(bsearch_result.x, "unbind can only valid value")
@@ -65,5 +71,4 @@ func unbind_released(name_in: String, function_in: Callable):
 	var bsearch_result = bsearch_extended(actions_released, name_in)
 	assert(bsearch_result.x, "unbind can only valid value")
 	functions_released[bsearch_result.y].erase(function_in)
-#endregion
 #endregion

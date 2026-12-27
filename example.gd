@@ -10,7 +10,6 @@ func _ready():
 	await get_tree().create_timer(2).timeout
 	unbinding()
 
-
 func binding():
 	enhanced_input.key.bind_pressed("ui_accept", self.print_some_pressed)
 	enhanced_input.key.bind_released("ui_accept", self.print_some_released)
