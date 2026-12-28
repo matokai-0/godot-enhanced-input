@@ -12,12 +12,12 @@ image::assets/icon.jpeg[icon]
 
 [source,gdscript]
 ----
-func _ready():
+func _ready() -> void:
 	var enhanced_input = EnhancedInput.new()
 	add_child(enhanced_input)
-	enhanced_input.key.bind_pressed("ui_accept", self.print_some_pressed)
+	enhanced_input.key.bind_pressed("ui_accept", print_some_pressed)
 
-func print_some_pressed():
+func print_some_pressed() -> void:
 	print("space or enter pressed")
 ----
 
@@ -49,8 +49,8 @@ func print_some_pressed():
   `ei.filter.reload()`
 
   # true = actions starting with "ui_" can be ignored.
-  # after change - call `ei.filter.reload()`
-  `ei.filter.ignore_built_in_actions` # bool
+  # automatically reloads actions when changed.
+  `ei.filter.ignore_built_in_actions = true` # bool
 
 '''
 
