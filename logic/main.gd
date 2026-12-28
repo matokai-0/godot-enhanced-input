@@ -1,9 +1,11 @@
 class_name EnhancedInput
 extends Node
 
-var key = preload("key.gd").new()
-var motion = preload("motion.gd").new()
-var filter = preload("filter.gd").new(self)
+## Main EnhancedInput controller node.
 
-func _ready():
+var key: EnhancedInputKey = EnhancedInputKey.new()
+var motion: EnhancedInputMotion = EnhancedInputMotion.new()
+var filter: EnhancedInputFilter = EnhancedInputFilter.new(self)
+
+func _ready() -> void:
 	add_child(filter)

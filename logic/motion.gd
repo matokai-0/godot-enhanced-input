@@ -1,18 +1,25 @@
-extends Node
+class_name EnhancedInputMotion
+extends RefCounted
 
-var functions: Array[Callable] = []
+## Manages motion / mouse movement callbacks.
 
-func call_functions(data_in: Vector2):
-	for function in functions:
-		function.call(data_in)
+var _functions: Array[Callable] = []
 
-#region public
-func bind(function_in: Callable):
-	functions.push_back(function_in)
+## Calls all bound motion functions with the given velocity/data.
+func call_functions(data: Vector2) -> void:
+	for function in _functions:
+		if function.is_valid():
+			function.call(data)
 
-func unbind(function_in: Callable):
-	functions.erase(function_in)
+## Binds a function to motion events.
+func bind(function: Callable) -> void:
+	if not _functions.has(function):
+		_functions.push_back(function)
 
-func clear():
-	functions.clear()
-#endregion
+## Unbinds a function from motion events.
+func unbind(function: Callable) -> void:
+	_functions.erase(function)
+
+## Clears all motion bindings.
+func clear() -> void:
+	_functions.clear()

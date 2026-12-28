@@ -1,74 +1,54 @@
-extends Node
+class_name EnhancedInputKey
+extends RefCounted
 
-#region private
-var actions_pressed: Array[String] = []
-var actions_released: Array[String] = []
-var functions_pressed: Array[Array] = [[]] # Callable
-var functions_released: Array[Array] = [[]] # Callable
+## Manages action press and release bindings.
 
-# Returns (result, index)
-# result:
-#   0 = insert position
-#   1 = item found
-func bsearch_extended(array: Array, data_in: Variant) -> Vector2i:
-	if array.is_empty():
-		return Vector2i(0, 0)
+var _pressed_bindings: Dictionary[StringName, Array] = {} # Array[Callable]
+var _released_bindings: Dictionary[StringName, Array] = {} # Array[Callable]
 
-	var index: int = array.bsearch(data_in)
-	# index < array.size() проверяет возможность прочитать существующий элемент
-	var found: bool = index < array.size() and array[index] == data_in
+## Clears all press and release bindings.
+func clear() -> void:
+	_pressed_bindings.clear()
+	_released_bindings.clear()
 
-	return Vector2i(int(found), index)
-#endregion
+## Calls all functions bound to the pressed event of the given action.
+func call_pressed(action_name: StringName) -> void:
+	if _pressed_bindings.has(action_name):
+		for function in _pressed_bindings[action_name]:
+			if function.is_valid():
+				function.call()
 
+## Calls all functions bound to the released event of the given action.
+func call_released(action_name: StringName) -> void:
+	if _released_bindings.has(action_name):
+		for function in _released_bindings[action_name]:
+			if function.is_valid():
+				function.call()
 
-#region public
-# other
-func clear():
-	actions_pressed.clear()
-	actions_released.clear()
-	functions_pressed.clear()
-	functions_released.clear()
+## Binds a function to be called when the action is pressed.
+func bind_pressed(action_name: StringName, function: Callable) -> void:
+	if not _pressed_bindings.has(action_name):
+		_pressed_bindings[action_name] = []
+	if not _pressed_bindings[action_name].has(function):
+		_pressed_bindings[action_name].append(function)
 
-# calling
-func call_pressed(name_in: String):
-	var bsearch_result = bsearch_extended(actions_pressed, name_in)
-	if bsearch_result.x:
-		for function in functions_pressed[bsearch_result.y]:
-			function.call()
+## Binds a function to be called when the action is released.
+func bind_released(action_name: StringName, function: Callable) -> void:
+	if not _released_bindings.has(action_name):
+		_released_bindings[action_name] = []
+	if not _released_bindings[action_name].has(function):
+		_released_bindings[action_name].append(function)
 
-func call_released(name_in: String):
-	var bsearch_result = bsearch_extended(actions_released, name_in)
-	if bsearch_result.x:
-		for function in functions_released[bsearch_result.y]:
-			function.call()
+## Unbinds a function from the action's pressed event.
+func unbind_pressed(action_name: StringName, function: Callable) -> void:
+	if _pressed_bindings.has(action_name):
+		_pressed_bindings[action_name].erase(function)
+		if _pressed_bindings[action_name].is_empty():
+			_pressed_bindings.erase(action_name)
 
-# binding
-func bind_pressed(name_in: String, function_in: Callable):
-	var bsearch_result = bsearch_extended(actions_pressed, name_in)
-	if bsearch_result.x:
-		functions_pressed[bsearch_result.y].append(function_in)
-	else: #not found
-		actions_pressed.insert(bsearch_result.y, name_in)
-		functions_pressed.insert(bsearch_result.y, [function_in])
-
-func bind_released(name_in: String, function_in: Callable):
-	var bsearch_result = bsearch_extended(actions_released, name_in)
-	if bsearch_result.x:
-		functions_released[bsearch_result.y].append(function_in)
-	else: #not found
-		actions_released.insert(bsearch_result.y, name_in)
-		functions_released.insert(bsearch_result.y, [function_in])
-
-
-# unbinding
-func unbind_pressed(name_in: String, function_in: Callable):
-	var bsearch_result = bsearch_extended(actions_pressed, name_in)
-	assert(bsearch_result.x, "unbind can only valid value")
-	functions_pressed[bsearch_result.y].erase(function_in)
-
-func unbind_released(name_in: String, function_in: Callable):
-	var bsearch_result = bsearch_extended(actions_released, name_in)
-	assert(bsearch_result.x, "unbind can only valid value")
-	functions_released[bsearch_result.y].erase(function_in)
-#endregion
+## Unbinds a function from the action's released event.
+func unbind_released(action_name: StringName, function: Callable) -> void:
+	if _released_bindings.has(action_name):
+		_released_bindings[action_name].erase(function)
+		if _released_bindings[action_name].is_empty():
+			_released_bindings.erase(action_name)
